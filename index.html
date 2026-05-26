@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MENEEU V2 • ADMIN BRAND</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      background: #030104;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nền động */
+    .bg-animated {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(circle at 25% 35%, #1a0f1f 0%, #030104 95%);
+    }
+
+    .particles-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 70, 70, 0.3);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      box-shadow: 0 0 15px rgba(255, 60, 60, 0.8);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.25; }
+      100% { transform: translateY(-120vh) scale(0.15); opacity: 0; }
+    }
+
+    .glow-ring {
+      position: fixed;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 30, 30, 0.25) 0%, transparent 70%);
+      top: -80px;
+      right: -80px;
+      z-index: 0;
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(2); opacity: 0.9; }
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 480px;
+      max-width: 94vw;
+      background: rgba(12, 12, 20, 0.85);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 70, 70, 0.4);
+      border-radius: 2.8rem;
+      padding: 1.8rem 1.6rem 2.2rem;
+      box-shadow: 0 35px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 50, 50, 0.5), inset 0 0 40px rgba(255, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .brand h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #ff2a2a, #ff6b6b, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px #ff2222);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .admin-tag {
+      font-size: 0.75rem;
+      letter-spacing: 7px;
+      color: #bbb;
+      text-transform: uppercase;
+      background: rgba(255, 30, 30, 0.15);
+      display: inline-block;
+      padding: 0.35rem 1.4rem;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 60, 60, 0.6);
+    }
+
+    .key-section {
+      background: rgba(18, 18, 26, 0.8);
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 70, 70, 0.3);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b0b14;
+      border-radius: 1.2rem;
+      padding: 0.6rem 1.2rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid #ff3c3c;
+      box-shadow: 0 0 22px rgba(255, 0, 0, 0.5);
+    }
+
+    .timer-label {
+      color: #ddd;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .timer-count {
+      font-family: 'Courier New', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ff4747;
+      text-shadow: 0 0 15px #ff0000;
+    }
+
+    .key-input-group {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .key-input-group input {
+      flex: 1;
+      background: #12121c;
+      border: 1px solid #ff4d4d;
+      border-radius: 2rem;
+      padding: 0.7rem 1.2rem;
+      color: white;
+      font-weight: 600;
+      outline: none;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+
+    .key-input-group input:focus {
+      border-color: #ff9999;
+      box-shadow: 0 0 20px #ff4444;
+    }
+
+    .key-input-group button {
+      background: #e62e2e;
+      border: none;
+      border-radius: 2rem;
+      padding: 0 1.6rem;
+      font-weight: bold;
+      color: white;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 18px #ff1a1a;
+      transition: 0.2s;
+    }
+
+    .key-input-group button:hover {
+      background: #ff4b4b;
+      box-shadow: 0 0 28px #ff3a3a;
+    }
+
+    .game-select select {
+      width: 100%;
+      background: #0e0e18;
+      border: 1px solid #ff4d4d;
+      border-radius: 2rem;
+      padding: 0.7rem 1.2rem;
+      color: #fff;
+      font-weight: 600;
+      outline: none;
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23ff4d4d" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.2rem;
+    }
+
+    .features-title {
+      font-size: 0.9rem;
+      color: #ff8a8a;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin: 0.5rem 0 0.8rem;
+      font-weight: 700;
+      border-bottom: 1px dashed #ff3333;
+      padding-bottom: 0.4rem;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.6rem 1.2rem;
+      border-radius: 1.2rem;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 70, 70, 0.15);
+    }
+
+    .feature-label {
+      font-weight: 600;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* toggle switch */
+    .toggle-switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #2a2a38;
+      border-radius: 34px;
+      transition: 0.3s;
+      border: 1px solid #555;
+    }
+
+    .slider-toggle:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 2px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+      box-shadow: 0 0 8px rgba(0,0,0,0.4);
+    }
+
+    input:checked + .slider-toggle {
+      background: #e62e2e;
+      box-shadow: 0 0 20px #ff3333;
+      border-color: #ff5e5e;
+    }
+
+    input:checked + .slider-toggle:before {
+      transform: translateX(24px);
+    }
+
+    .fps-slider-container {
+      margin-top: 0.3rem;
+      padding-left: 0.2rem;
+    }
+
+    .fps-range {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: linear-gradient(to right, #ff2a2a, #ffaaaa);
+      border-radius: 10px;
+      outline: none;
+      box-shadow: 0 0 18px #ff0000;
+    }
+
+    .fps-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #ff4444;
+      border: 2px solid #ff0000;
+      cursor: pointer;
+    }
+
+    .fps-display {
+      display: flex;
+      justify-content: space-between;
+      color: #ff8c8c;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    /* External tools panel */
+    .external-panel {
+      background: rgba(20, 20, 28, 0.7);
+      border-radius: 1.8rem;
+      padding: 0.9rem 1.2rem;
+      margin-top: 1.2rem;
+      border: 1px solid rgba(255, 70, 70, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .ext-btn {
+      background: #1f1f2e;
+      border: 1px solid #ff4d4d;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 0 8px rgba(255,0,0,0.2);
+      white-space: nowrap;
+    }
+
+    .ext-btn:hover {
+      background: #2a2a3c;
+      box-shadow: 0 0 18px #ff3a3a;
+      border-color: #ff7070;
+    }
+
+    .ext-btn.active {
+      background: #e62e2e;
+      color: white;
+      box-shadow: 0 0 22px #ff1a1a;
+      border-color: #ff8888;
+    }
+
+    .api-input {
+      background: #12121c;
+      border: 1px solid #ff4d4d;
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      color: white;
+      width: 100%;
+      margin-top: 0.4rem;
+      outline: none;
+      font-size: 0.8rem;
+    }
+
+    .log-area {
+      background: #0a0a12;
+      border-radius: 1rem;
+      color: #ff8888;
+      font-family: monospace;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      max-height: 70px;
+      overflow-y: auto;
+      border: 1px solid #ff3333;
+    }
+
+    .locked-overlay {
+      color: #ff7777;
+      text-align: center;
+      font-weight: bold;
+      margin: 0.8rem 0;
+      background: rgba(255,0,0,0.1);
+      padding: 0.6rem;
+      border-radius: 1rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: rgba(18, 18, 30, 0.95);
+      backdrop-filter: blur(20px);
+      border-left: 5px solid #ff3c3c;
+      padding: 0.9rem 1.5rem;
+      border-radius: 1rem;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(255,0,0,0.5);
+      animation: slideIn 0.3s ease, fadeOut 0.3s ease 1.8s forwards;
+      max-width: 300px;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateY(-20px); }
+    }
+
+    @media (max-width: 450px) {
+      .main-container { padding: 1.2rem 1rem; }
+      .brand h1 { font-size: 2rem; }
+      .ext-btn { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animated">
+    <div class="particles-container" id="particles"></div>
+    <div class="glow-ring"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="main-container" id="mainContainer">
+    <div class="brand">
+      <h1>MENEEU V2</h1>
+      <div class="admin-tag">ADMIN BRAND</div>
+    </div>
+
+    <!-- Key & Game -->
+    <div class="key-section">
+      <div class="timer-box">
+        <span class="timer-label">⏳ KEY CÒN LẠI</span>
+        <span class="timer-count" id="timerDisplay">--:--:--</span>
+      </div>
+      <div class="key-input-group" id="keyInputGroup">
+        <input type="text" id="keyInput" placeholder="Nhập key..." value="vphongios-vinhvien-ob53">
+        <button id="activateKeyBtn">KÍCH HOẠT</button>
+      </div>
+      <div class="game-select" style="margin-top: 0.7rem;">
+        <select id="gameSelect">
+          <option value="FF TH">🔥 FF TH</option>
+          <option value="FF MAXX OB53" selected>⚡ FF MAXX OB53</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tính năng chính -->
+    <div class="features-title">⚙️ CHỨC NĂNG CHÍNH</div>
+    <div class="features-list" id="featuresList">
+      <div class="feature-row">
+        <span class="feature-label">🎯 AIMBOT</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="AIMBOT"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row">
+        <span class="feature-label">📍 AIMLOCL</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="AIMLOCL"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row">
+        <span class="feature-label">🎚️ SENSITIVITY</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="SENSITIVITY"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row">
+        <span class="feature-label">🌀 NHẠY</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="NHẠY"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row">
+        <span class="feature-label">💀 BÁM ĐẦU</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="BÁM ĐẦU"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row">
+        <span class="feature-label">🛡️ NOREOCIL</span>
+        <label class="toggle-switch"><input type="checkbox" class="feature-toggle" data-feature="NOREOCIL"><span class="slider-toggle"></span></label>
+      </div>
+      <div class="feature-row" style="flex-direction: column; align-items: flex-start; gap: 0.4rem;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+          <span class="feature-label">⚡ TĂNG FPS</span>
+          <label class="toggle-switch"><input type="checkbox" id="fpsToggle" class="feature-toggle" data-feature="TĂNG FPS"><span class="slider-toggle"></span></label>
+        </div>
+        <div class="fps-slider-container hidden" id="fpsSliderContainer">
+          <input type="range" class="fps-range" id="fpsRange" min="0" max="10000" value="3500" step="1">
+          <div class="fps-display"><span id="fpsValue">3500</span><span id="fpsPercent">(35%)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- External Tools Panel -->
+    <div class="features-title">🔌 EXTERNAL TOOLS</div>
+    <div class="external-panel" id="externalPanel">
+      <button class="ext-btn" id="flashBtn">⚡ FLASH</button>
+      <button class="ext-btn" id="startBtn">▶️ START</button>
+      <button class="ext-btn" id="apiKeyBtn">🔑 API KEY</button>
+      <button class="ext-btn" id="logGameBtn">📋 LOG GAME</button>
+      <button class="ext-btn" id="attachCheatBtn">🎯 GẮN CHEAT</button>
+    </div>
+    <div id="apiKeyContainer" class="hidden" style="margin-top: 0.5rem;">
+      <input type="text" class="api-input" id="apiKeyInput" placeholder="Nhập API Key...">
+    </div>
+    <div id="logContainer" class="log-area hidden"></div>
+
+    <div id="lockedMessage" class="locked-overlay hidden">🔒 KEY HẾT HẠN - VUI LÒNG KÍCH HOẠT LẠI</div>
+  </div>
+
+  <script>
+    (function() {
+      const VALID_KEY = "vphongios-vinhvien-ob53";
+      const KEY_DURATION_SECONDS = 60; // 60 giây để demo, có thể đổi thành 31536000 (1 năm) cho vĩnh viễn
+
+      // DOM
+      const keyInput = document.getElementById('keyInput');
+      const activateBtn = document.getElementById('activateKeyBtn');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const keyInputGroup = document.getElementById('keyInputGroup');
+      const featuresList = document.getElementById('featuresList');
+      const externalPanel = document.getElementById('externalPanel');
+      const lockedMessage = document.getElementById('lockedMessage');
+      const toastContainer = document.getElementById('toastContainer');
+      const fpsToggle = document.getElementById('fpsToggle');
+      const fpsSliderContainer = document.getElementById('fpsSliderContainer');
+      const fpsRange = document.getElementById('fpsRange');
+      const fpsValue = document.getElementById('fpsValue');
+      const fpsPercent = document.getElementById('fpsPercent');
+      const gameSelect = document.getElementById('gameSelect');
+      const flashBtn = document.getElementById('flashBtn');
+      const startBtn = document.getElementById('startBtn');
+      const apiKeyBtn = document.getElementById('apiKeyBtn');
+      const logGameBtn = document.getElementById('logGameBtn');
+      const attachCheatBtn = document.getElementById('attachCheatBtn');
+      const apiKeyContainer = document.getElementById('apiKeyContainer');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const logContainer = document.getElementById('logContainer');
+
+      let countdownInterval = null;
+      let keyExpiryTime = null;
+      let logMessages = [];
+
+      // Particles
+      function createParticles() {
+        const container = document.getElementById('particles');
+        container.innerHTML = '';
+        for (let i = 0; i < 40; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const size = Math.random() * 8 + 3;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.bottom = '-10px';
+          p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+          p.style.animationDelay = Math.random() * 8 + 's';
+          container.appendChild(p);
+        }
+      }
+      createParticles();
+
+      function showToast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        toastContainer.appendChild(t);
+        setTimeout(() => t.remove(), 2100);
+      }
+
+      function formatTime(sec) {
+        if (sec <= 0) return "00:00:00";
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.floor(sec % 60);
+        return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+      }
+
+      function updateUIForValidKey(valid) {
+        if (valid) {
+          keyInputGroup.classList.add('hidden');
+          featuresList.classList.remove('hidden');
+          externalPanel.classList.remove('hidden');
+          lockedMessage.classList.add('hidden');
+        } else {
+          keyInputGroup.classList.remove('hidden');
+          featuresList.classList.add('hidden');
+          externalPanel.classList.add('hidden');
+          lockedMessage.classList.remove('hidden');
+          document.querySelectorAll('.feature-toggle').forEach(t => t.checked = false);
+          fpsSliderContainer.classList.add('hidden');
+          if (countdownInterval) clearInterval(countdownInterval);
+          timerDisplay.textContent = '00:00:00';
+        }
+      }
+
+      function startCountdown(expiryTimestamp) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        function tick() {
+          const now = Date.now();
+          const remaining = Math.max(0, Math.floor((expiryTimestamp - now) / 1000));
+          timerDisplay.textContent = formatTime(remaining);
+          if (remaining <= 0) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            localStorage.removeItem('meneeu_key_expiry');
+            localStorage.removeItem('meneeu_key_value');
+            updateUIForValidKey(false);
+            showToast('⛔ KEY ĐÃ HẾT HẠN! TỰ ĐỘNG OUT SẢNH.');
+            setTimeout(() => {
+              alert('KEY HẾT HẠN! Bạn sẽ bị đưa ra khỏi sảnh.');
+              window.location.reload();
+            }, 400);
+          }
+        }
+        tick();
+        countdownInterval = setInterval(tick, 1000);
+      }
+
+      function activateKey(key) {
+        if (key === VALID_KEY) {
+          const now = Date.now();
+          const expiry = now + KEY_DURATION_SECONDS * 1000;
+          localStorage.setItem('meneeu_key_value', key);
+          localStorage.setItem('meneeu_key_expiry', expiry.toString());
+          keyExpiryTime = expiry;
+          updateUIForValidKey(true);
+          startCountdown(expiry);
+          showToast('✅ KEY KÍCH HOẠT VĨNH VIỄN!');
+        } else {
+          showToast('❌ KEY KHÔNG HỢP LỆ!');
+        }
+      }
+
+      activateBtn.addEventListener('click', () => activateKey(keyInput.value.trim()));
+      keyInput.addEventListener('keypress', e => { if (e.key === 'Enter') activateKey(keyInput.value.trim()); });
+
+      function checkStoredKey() {
+        const storedKey = localStorage.getItem('meneeu_key_value');
+        const storedExpiry = localStorage.getItem('meneeu_key_expiry');
+        if (storedKey === VALID_KEY && storedExpiry) {
+          const exp = parseInt(storedExpiry, 10);
+          if (Date.now() < exp) {
+            keyExpiryTime = exp;
+            updateUIForValidKey(true);
+            startCountdown(exp);
+            keyInput.value = storedKey;
+            return;
+          } else {
+            localStorage.removeItem('meneeu_key_expiry');
+            localStorage.removeItem('meneeu_key_value');
+          }
+        }
+        updateUIForValidKey(false);
+      }
+
+      // Feature toggles
+      document.querySelectorAll('.feature-toggle').forEach(toggle => {
+        toggle.addEventListener('change', function() {
+          const feat = this.dataset.feature;
+          const status = this.checked ? 'BẬT' : 'TẮT';
+          if (feat === 'TĂNG FPS') {
+            fpsSliderContainer.classList.toggle('hidden', !this.checked);
+          }
+          showToast(`⚙️ ${feat} : ${status}`);
+        });
+      });
+
+      fpsRange.addEventListener('input', function() {
+        const val = parseInt(this.value);
+        const percent = Math.round((val / 10000) * 100);
+        fpsValue.textContent = val;
+        fpsPercent.textContent = `(${percent}%)`;
+      });
+
+      gameSelect.addEventListener('change', function() {
+        showToast(`🎮 ĐÃ CHỌN: ${this.value}`);
+      });
+
+      // External tools handlers
+      flashBtn.addEventListener('click', () => {
+        flashBtn.classList.toggle('active');
+        const active = flashBtn.classList.contains('active');
+        showToast(active ? '⚡ FLASH ĐÃ GẮN VÀO GAME' : '⚡ FLASH ĐÃ TẮT');
+        addLog(active ? '[FLASH] Injected into game process' : '[FLASH] Removed');
+      });
+
+      startBtn.addEventListener('click', () => {
+        showToast('▶️ CHEAT ĐÃ KHỞI ĐỘNG');
+        addLog('[START] Cheat engine started');
+      });
+
+      apiKeyBtn.addEventListener('click', () => {
+        apiKeyContainer.classList.toggle('hidden');
+        if (!apiKeyContainer.classList.contains('hidden')) {
+          apiKeyInput.focus();
+        }
+      });
+
+      apiKeyInput.addEventListener('change', function() {
+        const val = this.value.trim();
+        if (val) {
+          showToast('🔑 API KEY ĐÃ LƯU: ' + val.substring(0,8)+'...');
+          addLog('[API KEY] Set: ' + val);
+        }
+      });
+
+      logGameBtn.addEventListener('click', () => {
+        logContainer.classList.toggle('hidden');
+        if (!logContainer.classList.contains('hidden')) {
+          logContainer.innerHTML = logMessages.slice(-6).join('<br>') || '📋 Log trống...';
+        }
+      });
+
+      attachCheatBtn.addEventListener('click', () => {
+        attachCheatBtn.classList.toggle('active');
+        const active = attachCheatBtn.classList.contains('active');
+        showToast(active ? '🎯 CHEAT ĐÃ GẮN TÁC DỤNG BÊN NGOÀI' : '🎯 GỠ CHEAT KHỎI GAME');
+        addLog(active ? '[ATTACH] External cheat attached to game' : '[ATTACH] Cheat detached');
+      });
+
+      function addLog(msg) {
+        const time = new Date().toLocaleTimeString();
+        logMessages.push(`[${time}] ${msg}`);
+        if (!logContainer.classList.contains('hidden')) {
+          logContainer.innerHTML = logMessages.slice(-6).join('<br>');
+        }
+      }
+
+      // Khởi tạo
+      checkStoredKey();
+      fpsValue.textContent = fpsRange.value;
+      fpsPercent.textContent = `(${Math.round((fpsRange.value/10000)*100)}%)`;
+      if (fpsToggle.checked) fpsSliderContainer.classList.remove('hidden');
+    })();
+  </script>
+</body>
+</html>
